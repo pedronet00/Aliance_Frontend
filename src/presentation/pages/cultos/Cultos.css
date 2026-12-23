@@ -1,0 +1,90 @@
+.agenda-barra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.agenda-mes { display: flex; align-items: center; gap: 10px; }
+.agenda-mes h2 { font-size: 1.2rem; min-width: 150px; text-align: center; }
+.agenda-filtros { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.agenda-filtros .select { width: auto; min-width: 150px; }
+.agenda-visao button { display: inline-flex; align-items: center; gap: 6px; }
+
+.calendario { border-top: 1px solid var(--line); }
+.calendario-cabecalho, .calendario-dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.calendario-cabecalho div { padding: 8px 10px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-2); background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.calendario-dia { min-height: 112px; padding: 6px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.calendario-dia:nth-child(7n) { border-right: 0; }
+.calendario-dia.fora { background: var(--surface-2); }
+.calendario-dia.fora .calendario-numero { color: var(--ink-3); }
+.calendario-dia-topo { display: flex; justify-content: space-between; align-items: center; }
+.calendario-numero { font-size: 0.82rem; font-weight: 600; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; }
+.calendario-dia.hoje .calendario-numero { background: var(--brand); color: var(--on-brand); }
+.calendario-novo { border: 0; background: transparent; color: var(--ink-3); width: 22px; height: 22px; border-radius: 6px; font-size: 1rem; line-height: 1; cursor: pointer; opacity: 0; }
+.calendario-dia:hover .calendario-novo, .calendario-novo:focus-visible { opacity: 1; }
+.calendario-novo:hover { background: var(--brand-soft); color: var(--brand-ink); }
+.evento-cal {
+  display: block; padding: 3px 6px; border-radius: 4px; border-left: 3px solid; background: var(--surface-2); color: var(--ink);
+  font-size: 0.76rem; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none;
+}
+.evento-cal:hover { background: var(--brand-softer); text-decoration: none; }
+.evento-cal-hora { font-weight: 600; font-variant-numeric: tabular-nums; }
+.evento-cal.status-Cancelado { text-decoration: line-through; color: var(--ink-3); }
+.evento-cal.status-Realizado { opacity: 0.8; }
+
+.agenda-lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.agenda-dia { display: flex; gap: 16px; padding: 12px 20px; }
+.agenda-dia + .agenda-dia { border-top: 1px solid var(--line); }
+.agenda-dia.hoje { background: var(--brand-softer); }
+.agenda-dia.passado .agenda-data { opacity: 0.6; }
+.agenda-data { width: 52px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; padding-top: 6px; }
+.agenda-data-num { font-size: 1.35rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.agenda-data-sem { font-size: 0.72rem; color: var(--ink-2); }
+.agenda-cultos { list-style: none; margin: 0; padding: 0; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.agenda-culto { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: var(--radius-sm); color: var(--ink); text-decoration: none; }
+.agenda-culto:hover { background: var(--surface-hover); text-decoration: none; }
+.agenda-culto-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.agenda-culto-titulo { font-weight: 600; }
+.agenda-culto.status-Cancelado .agenda-culto-titulo { text-decoration: line-through; color: var(--ink-2); }
+.agenda-culto-meta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.agenda-culto-meta .cell-sub { display: inline-flex; align-items: center; gap: 4px; }
+
+.so-celular { display: none; }
+@media (max-width: 860px) {
+  .so-desktop { display: none !important; }
+  .so-celular { display: block; }
+  .agenda-visao { display: none; }
+  .agenda-filtros, .agenda-filtros .select { width: 100%; }
+  .agenda-mes { width: 100%; justify-content: space-between; }
+  .agenda-dia { padding: 12px 14px; gap: 10px; }
+  .agenda-culto { flex-wrap: wrap; }
+  .agenda-culto-meta { width: 100%; padding-left: 24px; }
+}
+
+/* Detalhe do culto */
+.culto-cabecalho { display: flex; gap: 20px; align-items: flex-start; padding: 20px 24px; border-top: 4px solid; }
+.culto-cabecalho-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.culto-cabecalho h1 { font-size: 1.5rem; }
+.culto-cabecalho h1.riscado { text-decoration: line-through; color: var(--ink-2); }
+.culto-meta { display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--ink-2); font-size: 0.9rem; }
+.culto-meta > span, .culto-tema { display: inline-flex; align-items: center; gap: 6px; }
+.culto-tema { margin: 0; font-size: 0.9rem; }
+.culto-acoes { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; flex-shrink: 0; }
+.culto-grade { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; align-items: start; }
+.culto-numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.culto-numeros > div { display: flex; flex-direction: column; }
+.culto-numero { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.lista-valores { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; }
+.lista-valores li { display: flex; justify-content: space-between; gap: 12px; }
+.repertorio-ordem { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--surface-2); font-size: 0.8rem; font-weight: 600; flex-shrink: 0; }
+@media (max-width: 900px) {
+  .culto-grade { grid-template-columns: 1fr; }
+  .culto-cabecalho { flex-direction: column; padding: 18px; }
+  .culto-acoes { width: 100%; justify-content: stretch; }
+  .culto-acoes > * { flex: 1; }
+  .culto-numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Paleta de cores do tipo de culto */
+.paleta-cores { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cor-opcao { position: relative; }
+.cor-opcao input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.cor-opcao span { display: block; width: 32px; height: 32px; border-radius: 8px; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--line-strong); }
+.cor-opcao input:checked + span { box-shadow: 0 0 0 2px var(--ink); }
+.cor-opcao input:focus-visible + span { box-shadow: var(--focus-ring), 0 0 0 2px var(--ink); }
+.cor-livre input { width: 40px; height: 34px; padding: 2px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); cursor: pointer; }

@@ -1,0 +1,4 @@
+.avatar {
+  display: inline-grid; place-items: center; flex-shrink: 0; border-radius: 50%;
+  background: var(--brand-soft); color: var(--brand-ink); font-weight: 700; letter-spacing: 0.02em;
+}

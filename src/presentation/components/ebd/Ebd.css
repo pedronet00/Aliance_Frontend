@@ -1,0 +1,50 @@
+.ebd-grade { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; align-items: start; }
+@media (max-width: 960px) { .ebd-grade { grid-template-columns: minmax(0, 1fr); } }
+
+/* Chamada: alvos grandes, uso com uma mão no celular */
+.chamada-aula { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.chamada-lista { list-style: none; margin: 0; padding: 0; }
+.chamada-aluno { display: flex; align-items: stretch; gap: 6px; padding: 8px 12px; }
+.chamada-aluno + .chamada-aluno { border-top: 1px solid var(--line); }
+.chamada-aluno button {
+  font: inherit; cursor: pointer; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-2);
+  border-radius: var(--radius); min-height: 58px; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.chamada-aluno button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.chamada-aluno button:disabled { cursor: default; }
+.chamada-presenca { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 8px 12px; text-align: left; }
+.chamada-presenca .chamada-nome { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; line-height: 1.25; }
+.chamada-presenca .chamada-estado { display: block; font-size: 0.8rem; font-weight: 500; color: var(--ink-2); }
+.chamada-marca { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line-strong); display: grid; place-items: center; color: transparent; }
+.chamada-presenca[aria-pressed='true'] { background: var(--success-soft); border-color: var(--success-border); }
+.chamada-presenca[aria-pressed='true'] .chamada-estado { color: var(--success); }
+.chamada-presenca[aria-pressed='true'] .chamada-marca { background: var(--success); border-color: var(--success); color: var(--surface); }
+.chamada-item { flex: 0 0 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 0.74rem !important; font-weight: 600 !important; }
+.chamada-item[aria-pressed='true'] { background: var(--brand-soft); border-color: var(--brand-border); color: var(--brand-ink); }
+.chamada-salvar {
+  position: sticky; bottom: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-md);
+}
+.chamada-resumo { display: flex; flex-direction: column; line-height: 1.3; }
+
+/* Matrícula em lote */
+.matricula-lista { list-style: none; margin: 0; padding: 0; max-height: 340px; overflow-y: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.matricula-lista li + li { border-top: 1px solid var(--line); }
+.matricula-lista .check { display: flex; padding: 11px 14px; }
+.matricula-lista .check:hover { background: var(--surface-hover); }
+
+/* Períodos */
+.periodo > summary { display: flex; align-items: center; gap: 12px; padding: 16px 20px; cursor: pointer; list-style: none; }
+.periodo > summary::-webkit-details-marker { display: none; }
+.periodo > summary > svg { flex-shrink: 0; color: var(--ink-2); transition: transform 0.15s; }
+.periodo[open] > summary > svg { transform: rotate(90deg); }
+.periodo > summary:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius); }
+.periodo-titulo { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-weight: 650; }
+.periodo-acoes { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px 14px; }
+.licao-numero { flex: 0 0 34px; height: 34px; display: grid; place-items: center; border-radius: var(--radius-sm); background: var(--brand-soft); color: var(--brand-ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Relatórios */
+.domingo-nav { display: flex; align-items: center; gap: 6px; }
+.table tfoot td { font-weight: 700; border-top: 2px solid var(--line-strong); }
+.table tr.aluno-alerta td { background: var(--danger-soft); }
+.freq-barra { min-width: 90px; max-width: 160px; margin-top: 4px; }

@@ -1,0 +1,2 @@
+.pagina-sistema { min-height: 60vh; display: grid; place-items: center; }
+.pagina-sistema.tela-cheia { min-height: 100vh; background: var(--bg); }

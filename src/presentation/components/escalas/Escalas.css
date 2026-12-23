@@ -1,0 +1,40 @@
+.escala-confirmacoes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.escala-tipo { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.escala-tipo legend { margin-bottom: 8px; padding: 0; }
+
+/* Tela da escala */
+.escala-cabecalho { display: flex; gap: 20px; align-items: flex-start; padding: 20px 24px; }
+.escala-cabecalho-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.escala-meta { display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--ink-2); font-size: 0.9rem; }
+.escala-meta > span { display: inline-flex; align-items: center; gap: 6px; }
+.escala-acoes { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; flex-shrink: 0; }
+.escala-numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.escala-numeros > div { display: flex; flex-direction: column; padding: 14px 20px; }
+.escala-numeros > div + div { border-left: 1px solid var(--line); }
+.escala-numero { font-size: 1.5rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.escala-funcoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 16px; align-items: start; }
+.escala-funcoes .lista-simples > li { padding: 10px 16px; align-items: flex-start; }
+.escala-funcoes .card-header { padding: 12px 16px; }
+.escala-vaga { padding: 12px 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.escala-vaga-linha { display: flex; gap: 8px; }
+.escala-vaga-linha .select { flex: 1; min-width: 0; }
+.escala-vazia { padding: 14px 16px; }
+
+/* Minhas escalas */
+.minha-escala { display: flex; gap: 18px; align-items: center; padding: 16px 20px; }
+.minha-escala + .minha-escala { border-top: 1px solid var(--line); }
+.minha-escala-data { width: 62px; flex-shrink: 0; text-align: center; display: flex; flex-direction: column; line-height: 1.2; }
+.minha-escala-dia { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.minha-escala-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.minha-escala-acoes { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+@media (max-width: 720px) {
+  .escala-cabecalho { flex-direction: column; padding: 18px; }
+  .escala-acoes { width: 100%; }
+  .escala-acoes > * { flex: 1; }
+  .escala-numeros > div { padding: 12px 14px; }
+  .minha-escala { flex-wrap: wrap; padding: 16px; gap: 14px; }
+  .minha-escala-info { flex-basis: calc(100% - 80px); }
+  .minha-escala-acoes { width: 100%; }
+  .minha-escala-acoes .btn { flex: 1; min-height: 46px; }
+}

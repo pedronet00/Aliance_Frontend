@@ -1,0 +1,12 @@
+.seletor-mes { display: flex; align-items: center; gap: 10px; }
+.seletor-mes-nome { min-width: 110px; text-align: center; font-weight: 650; font-size: 1.05rem; }
+.aniv-dias { list-style: none; margin: 0; padding: 0; }
+.aniv-dia { display: flex; gap: 16px; padding: 14px 20px; }
+.aniv-dia + .aniv-dia { border-top: 1px solid var(--line); }
+.aniv-dia.hoje { background: var(--gold-soft); }
+.aniv-data { display: flex; flex-direction: column; align-items: center; width: 56px; flex-shrink: 0; padding-top: 2px; }
+.aniv-numero { font-size: 1.4rem; font-weight: 700; line-height: 1.1; }
+.aniv-semana { font-size: 0.75rem; color: var(--ink-2); }
+.aniv-pessoas { list-style: none; margin: 0; padding: 0; flex: 1; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.aniv-pessoas > li { display: flex; align-items: center; gap: 12px; }
+.aniv-contatos { display: flex; gap: 2px; }

@@ -1,0 +1,79 @@
+.painel-data::first-letter { text-transform: uppercase; }
+.painel-conteudo { display: flex; flex-direction: column; gap: 24px; transition: opacity 0.2s; }
+.painel-conteudo.atualizando { opacity: 0.6; }
+.painel-secao-titulo { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); margin-bottom: 10px; }
+
+.tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.tile { display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; color: var(--ink); text-decoration: none !important; }
+.tile-link:hover { border-color: var(--brand-border); background: var(--brand-softer); }
+.tile-valor { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+.tile-rotulo { font-size: 0.85rem; color: var(--ink-2); }
+@media (max-width: 1100px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.painel-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+@media (max-width: 900px) { .painel-grade { grid-template-columns: 1fr; } }
+.painel-card .card-header h2 { display: flex; align-items: center; gap: 8px; }
+.painel-card .card-header h2 svg { color: var(--brand-ink); }
+[data-theme='dark'] .painel-card .card-header h2 svg { color: var(--link); }
+
+/* Financeiro */
+.fin-total { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; }
+.fin-comparacao { font-size: 0.86rem; margin-top: 2px; }
+.fin-comparacao > span:first-child { display: inline-flex; align-items: center; gap: 2px; font-weight: 600; }
+.barra-composicao { display: flex; gap: 2px; height: 14px; }
+.barra-segmento { position: relative; min-width: 4px; border-radius: 4px; cursor: default; }
+.barra-tooltip {
+  position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 5;
+  padding: 6px 10px; border-radius: var(--radius-sm); background: var(--ink); color: var(--surface);
+  font-size: 0.8rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.12s;
+}
+.barra-segmento:hover .barra-tooltip { opacity: 1; }
+.legenda { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; }
+.legenda li { display: flex; align-items: center; gap: 8px; }
+.legenda-cor { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+.legenda-rotulo { flex: 1; color: var(--ink-2); }
+.legenda-valor { font-weight: 600; }
+.fin-dizimistas { display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+
+.medidor { height: 8px; border-radius: 999px; background: var(--surface-hover); overflow: hidden; }
+.medidor > span { display: block; height: 100%; border-radius: 999px; background: var(--chart-1); }
+
+/* Cultos */
+.lista-cultos, .lista-pessoas { list-style: none; margin: 0; padding: 0; }
+.lista-cultos li + li, .lista-pessoas li + li { border-top: 1px solid var(--line); }
+.culto-item { display: flex; align-items: center; gap: 14px; padding: 12px 20px; color: var(--ink); text-decoration: none !important; }
+.culto-item:hover { background: var(--surface-hover); }
+.culto-data { display: flex; flex-direction: column; width: 112px; flex-shrink: 0; padding-left: 10px; border-left: 3px solid; line-height: 1.25; }
+.culto-dia { font-size: 0.8rem; color: var(--ink-2); text-transform: capitalize; }
+.culto-hora { font-weight: 700; font-variant-numeric: tabular-nums; }
+.culto-info { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.culto-titulo { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.culto-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.8rem; color: var(--ink-2); }
+.culto-meta span { display: inline-flex; align-items: center; gap: 4px; }
+
+/* Pessoas */
+.lista-pessoas li { display: flex; align-items: center; gap: 12px; padding: 10px 20px; }
+.pessoa-info { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.pessoa-nome { font-weight: 600; color: var(--ink); }
+.pessoa-sub { font-size: 0.8rem; color: var(--ink-2); text-transform: none; }
+
+/* Pendências de escala */
+.pendencias { display: flex; flex-direction: column; gap: 12px; }
+.pendencia { display: flex; align-items: flex-start; gap: 12px; color: var(--ink-2); }
+.pendencia-valor {
+  display: grid; place-items: center; min-width: 36px; height: 36px; padding: 0 8px; border-radius: var(--radius-sm);
+  background: var(--surface-hover); font-weight: 700; color: var(--ink-2);
+}
+.pendencia.ativa .pendencia-valor { background: var(--brand-soft); color: var(--brand-ink); }
+.pendencia.alerta .pendencia-valor { background: var(--gold-soft); color: var(--gold); }
+.pendencia.ativa, .pendencia.alerta { color: var(--ink); }
+.pendencia-rotulo { display: block; font-weight: 500; padding-top: 7px; }
+.pendencia-dica { display: block; font-size: 0.8rem; color: var(--ink-2); }
+
+/* EBD */
+.ebd-presenca { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; font-size: 0.88rem; }
+.ebd-percentual { font-size: 1.6rem; font-weight: 700; }
+.mini-dados { display: flex; gap: 32px; margin: 14px 0 0; }
+.mini-dados dt { font-size: 0.78rem; color: var(--ink-2); }
+.mini-dados dd { margin: 0; font-weight: 600; }

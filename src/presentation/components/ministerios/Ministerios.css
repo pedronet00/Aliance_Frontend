@@ -1,0 +1,17 @@
+.ministerio-grade { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; align-items: start; }
+@media (max-width: 960px) { .ministerio-grade { grid-template-columns: minmax(0, 1fr); } }
+.ministerio-titulo { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ministerio-funcoes { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ministerio-funcoes li {
+  display: inline-flex; align-items: center; gap: 2px; min-height: 32px; padding: 0 12px; border-radius: 999px;
+  background: var(--brand-soft); color: var(--brand-ink); font-size: 0.87rem; font-weight: 600;
+}
+.ministerio-funcoes li.removivel { padding-right: 4px; }
+.ministerio-funcoes button { display: grid; place-items: center; width: 26px; height: 26px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.ministerio-funcoes button:hover { background: var(--danger-soft); color: var(--danger); }
+.ministerio-nova-funcao { display: flex; gap: 8px; align-items: flex-end; }
+.ministerio-nova-funcao .field { flex: 1; }
+.ministerio-funcoes-campo { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ministerio-funcoes-campo legend { padding: 0; margin-bottom: 8px; }
+.ministerio-integrante-nome { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.ministerio-integrante-acoes { display: flex; flex-shrink: 0; }

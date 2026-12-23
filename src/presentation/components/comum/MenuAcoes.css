@@ -1,0 +1,13 @@
+.menu-acoes { position: relative; display: inline-block; }
+.menu-acoes-lista {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; min-width: 230px; padding: 6px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-lg);
+}
+.menu-acoes-item {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: 0; background: none; text-align: left;
+  border-radius: var(--radius-sm); color: var(--ink); font-size: 0.9rem; cursor: pointer;
+}
+.menu-acoes-item:hover, .menu-acoes-item:focus-visible { background: var(--surface-hover); box-shadow: none; }
+.menu-acoes-item svg { color: var(--ink-2); flex-shrink: 0; }
+.menu-acoes-item.perigo, .menu-acoes-item.perigo svg { color: var(--danger); }
+.menu-acoes-item:disabled { opacity: 0.5; cursor: not-allowed; }

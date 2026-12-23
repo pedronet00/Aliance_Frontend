@@ -1,0 +1,16 @@
+.busca-membro { position: relative; }
+.busca-membro-lista {
+  position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 50; max-height: 280px; overflow-y: auto;
+  list-style: none; margin: 0; padding: 4px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow-lg);
+}
+.busca-membro-lista li[role='option'] { display: flex; flex-direction: column; padding: 8px 10px; border-radius: var(--radius-sm); cursor: pointer; }
+.busca-membro-lista li.ativo { background: var(--brand-soft); }
+.busca-membro-opcao-nome { font-weight: 600; }
+.busca-membro-opcao-sub { font-size: 0.8rem; color: var(--ink-2); }
+.busca-membro-vazio { padding: 10px; color: var(--ink-2); font-size: 0.88rem; }
+.busca-membro-escolhido {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; padding: 0 4px 0 12px;
+  border: 1px solid var(--brand-border); background: var(--brand-softer); border-radius: var(--radius-sm);
+}
+.busca-membro-nome { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

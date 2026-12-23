@@ -1,0 +1,36 @@
+.seletor-periodo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.periodo-datas { display: flex; align-items: center; gap: 8px; color: var(--ink-2); font-size: 0.88rem; }
+.periodo-datas .input { width: auto; min-width: 0; }
+
+/* Grupo de botões alternáveis */
+.segmentado { display: inline-flex; flex-wrap: wrap; padding: 3px; gap: 2px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--line); }
+.segmentado button {
+  border: 0; background: transparent; color: var(--ink-2); font: inherit; font-size: 0.85rem; font-weight: 550;
+  padding: 6px 12px; border-radius: calc(var(--radius-sm) - 2px); cursor: pointer; white-space: nowrap;
+}
+.segmentado button:hover { color: var(--ink); }
+.segmentado button.ativo { background: var(--surface); color: var(--brand-ink); box-shadow: var(--shadow-sm); }
+.segmentado button:focus-visible { box-shadow: var(--focus-ring); }
+
+/* Opções em "chips" com rádio nativo (teclado e leitor de tela funcionam) */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.chips legend { padding: 0; margin-bottom: 8px; font-weight: 600; font-size: 0.88rem; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chip span {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-size: 0.9rem; font-weight: 550;
+  transition: background 0.12s, border-color 0.12s;
+}
+.chip:hover span { border-color: var(--brand); }
+.chip input:checked + span { background: var(--brand-soft); border-color: var(--brand); color: var(--brand-ink); }
+.chip input:focus-visible + span { box-shadow: var(--focus-ring); }
+.chip input:disabled + span { opacity: 0.5; }
+
+/* Barras horizontais (participação por categoria) */
+.barras-h { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.barra-h-topo { display: flex; justify-content: space-between; gap: 12px; font-size: 0.88rem; margin-bottom: 5px; }
+.barra-h-valor { font-weight: 600; font-variant-numeric: tabular-nums; }
+.barra-h-valor small { font-weight: 500; color: var(--ink-2); margin-left: 6px; }
+.barra-h-trilho { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.barra-h-preenchimento { height: 100%; border-radius: 4px; background: var(--chart-1); min-width: 2px; }

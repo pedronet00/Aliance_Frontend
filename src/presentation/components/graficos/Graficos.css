@@ -1,0 +1,24 @@
+.grafico { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.grafico-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.grafico-titulo { font-weight: 600; font-size: 0.92rem; }
+.grafico-controles { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.grafico-legenda { display: flex; gap: 14px; list-style: none; margin: 0; padding: 0; font-size: 0.82rem; color: var(--ink-2); }
+.grafico-legenda li { display: inline-flex; align-items: center; gap: 6px; }
+.grafico-area { position: relative; overflow-x: auto; }
+.grafico-area svg { width: 100%; min-width: 520px; height: auto; display: block; overflow: visible; }
+.grafico-grade { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+.grafico-base { stroke: var(--line-strong); stroke-width: 1; }
+.grafico-eixo { fill: var(--ink-2); font-size: 11px; font-family: var(--font-sans); }
+.grafico-alvo { cursor: default; outline: none; }
+.grafico-alvo:focus-visible { stroke: var(--brand); stroke-width: 2; }
+.grafico .apagado { opacity: 0.45; transition: opacity 0.12s; }
+.grafico-tooltip {
+  position: absolute; top: 0; transform: translateX(-50%); z-index: 10; pointer-events: none;
+  display: flex; flex-direction: column; gap: 3px; min-width: 150px; padding: 8px 10px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); box-shadow: var(--shadow-md);
+  font-size: 0.8rem; color: var(--ink);
+}
+.grafico-tooltip-linha { display: flex; align-items: center; gap: 6px; color: var(--ink-2); }
+.grafico-tooltip-linha .num { margin-left: auto; color: var(--ink); font-weight: 600; padding-left: 12px; }
+.grafico-tooltip-linha.total { border-top: 1px solid var(--line); padding-top: 3px; margin-top: 2px; color: var(--ink); }
+.legenda-cor { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; display: inline-block; }
