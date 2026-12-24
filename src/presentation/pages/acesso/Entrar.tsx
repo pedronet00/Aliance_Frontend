@@ -52,6 +52,7 @@ export function Entrar() {
         <Botao type="submit" tamanho="lg" bloco carregando={enviando} icone={<LogIn size={18} />}>Entrar</Botao>
       </form>
       <p className="acesso-rodape">Ainda não tem acesso? Peça um convite ao administrador da sua igreja.</p>
+      <p className="acesso-rodape">Sua igreja ainda não usa o Aliance? <Link to="/cadastro">Cadastre sua igreja</Link></p>
     </AcessoLayout>
   );
 }

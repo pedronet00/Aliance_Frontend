@@ -13,7 +13,12 @@ export interface IgrejaResponse {
   /** UTC. */
   dataCriacao: DataHoraIso;
   congregacoes: number;
+  /** Falso: cadastro em que ninguém da igreja criou a senha ainda. */
+  acessoAtivado: boolean;
 }
+
+/** Cadastro público, feito pela própria igreja. */
+export interface CadastroIgrejaRequest { nomeIgreja: string; telefone: string | null; nomeResponsavel: string; email: string; }
 
 export interface AdministradorInicialRequest { nome: string; email: string; senha: string | null; }
 

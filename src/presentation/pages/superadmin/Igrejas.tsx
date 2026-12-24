@@ -104,7 +104,7 @@ export function Igrejas() {
                     <td>{igreja.endereco ? `${igreja.endereco.cidade}/${igreja.endereco.estado}` : '—'}</td>
                     <td className="text-right num">{igreja.congregacoes}</td>
                     <td className="nowrap">{formatarDataUtc(igreja.dataCriacao)}</td>
-                    <td>{igreja.ativa ? <Badge tom="success" ponto>Ativa</Badge> : <Badge tom="danger" ponto>Inativa</Badge>}</td>
+                    <td>{igreja.ativa ? <Badge tom="success" ponto>Ativa</Badge> : <Badge tom="danger" ponto>Inativa</Badge>}{!igreja.acessoAtivado && <div className="cell-sub nowrap" title="Ninguém da igreja criou a senha de acesso ainda">Senha não criada</div>}</td>
                     <td className="acoes-col">
                       <div className="row" style={{ justifyContent: 'flex-end', flexWrap: 'nowrap', gap: 6 }}>
                         <Botao

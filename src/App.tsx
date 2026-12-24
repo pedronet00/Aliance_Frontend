@@ -5,6 +5,7 @@ import { ThemeProvider } from './application/contexts/ThemeContext';
 import { TelaCarregando } from './presentation/components/comum/Carregando';
 import { Layout } from './presentation/components/layout/Layout';
 import { RedirecionarInicio, RotaIgreja, RotaPolicy, RotaPrivada, RotaPublica } from './presentation/components/rotas';
+import { CadastroIgreja } from './presentation/pages/acesso/CadastroIgreja';
 import { DefinirSenha } from './presentation/pages/acesso/DefinirSenha';
 import { Entrar } from './presentation/pages/acesso/Entrar';
 import { EsqueciSenha } from './presentation/pages/acesso/EsqueciSenha';
@@ -67,6 +68,7 @@ function App() {
             {/* Públicas */}
             <Route path="/entrar" element={<RotaPublica><Entrar /></RotaPublica>} />
             <Route path="/esqueci-senha" element={<RotaPublica><EsqueciSenha /></RotaPublica>} />
+            <Route path="/cadastro" element={<RotaPublica><CadastroIgreja /></RotaPublica>} />
             {/* Links de e-mail: abrem mesmo com alguém logado no navegador. */}
             <Route path="/redefinir-senha" element={<DefinirSenha modo="redefinir" />} />
             <Route path="/definir-senha" element={<DefinirSenha modo="convite" />} />

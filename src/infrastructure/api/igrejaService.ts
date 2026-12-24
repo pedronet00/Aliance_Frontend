@@ -1,10 +1,12 @@
 import ApiClient from './apiClient';
 import type { Id } from '../../domain/models/common';
 import type {
-  AtualizarIgrejaRequest, CongregacaoRequest, CongregacaoResponse, CriarIgrejaRequest, CriarIgrejaResponse, IgrejaResponse,
+  AtualizarIgrejaRequest, CadastroIgrejaRequest, CongregacaoRequest, CongregacaoResponse, CriarIgrejaRequest, CriarIgrejaResponse, IgrejaResponse,
 } from '../../domain/models/igreja';
 
 export const igrejaService = {
+  /** Público. Repetir com o mesmo e-mail só reenvia o link. */
+  cadastrar: (dados: CadastroIgrejaRequest) => ApiClient.post<{ emailEnviado: boolean }>('/cadastro', dados, { anonima: true }),
   // SuperAdmin
   listar: (busca?: string) => ApiClient.get<IgrejaResponse[]>('/igrejas', { query: { busca } }),
   criar: (dados: CriarIgrejaRequest) => ApiClient.post<CriarIgrejaResponse>('/igrejas', dados),

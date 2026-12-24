@@ -18,7 +18,7 @@
 .acesso-cartao { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 6px; }
 .acesso-cartao h1 { font-size: 1.6rem; }
 .acesso-descricao { color: var(--ink-2); margin-bottom: 18px; }
-.acesso-logo-mobile { display: none; height: 28px; width: auto; margin-bottom: 28px; }
+.acesso-logo-mobile { display: none; align-self: flex-start; height: 28px; width: auto; margin-bottom: 28px; }
 .acesso-form { display: flex; flex-direction: column; gap: 16px; }
 .acesso-rodape { margin-top: 18px; font-size: 0.9rem; color: var(--ink-2); text-align: center; }
 .acesso-linha { display: flex; justify-content: flex-end; margin-top: -6px; }
