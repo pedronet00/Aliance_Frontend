@@ -12,15 +12,19 @@ import { cultoService } from '../../../infrastructure/api/cultoService';
 import { confirmAction, promptText } from '../../../utils/alerts';
 import { tratarErro } from '../../../utils/apiErrors';
 import { formatarDataExtenso, formatarHora, formatarMoeda, formatarTelefone, lerDataLocal } from '../../../utils/formatters';
+import { ajudaCulto } from '../../ajuda/cultos';
+import { BotaoAjuda } from '../../components/comum/BotaoAjuda';
 import { Badge } from '../../components/comum/Badge';
 import { Botao } from '../../components/comum/Botao';
 import { Esqueleto } from '../../components/comum/Carregando';
 import { EmptyState } from '../../components/comum/EmptyState';
 import { ErroCarregamento } from '../../components/comum/ErroCarregamento';
+import { IconeWhatsApp } from '../../components/comum/IconeWhatsApp';
 import { MenuAcoes } from '../../components/comum/MenuAcoes';
 import { AvisoEscala } from '../../components/escalas/AvisoEscala';
 import { BadgeStatusEscala } from '../../components/escalas/BadgesEscala';
 import { EscalaFormModal } from '../../components/escalas/EscalaFormModal';
+import { MensagemCultoModal } from '../../components/escalas/MensagemEscalaModal';
 import { BadgeStatusCulto } from '../../components/cultos/BadgeStatusCulto';
 import { CultoFormModal } from '../../components/cultos/CultoFormModal';
 import { CadastrarVisitanteModal, RealizacaoModal, ResponsaveisModal, VisitanteModal } from '../../components/cultos/ModaisCulto';
@@ -28,7 +32,7 @@ import './Cultos.css';
 
 const maiuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
-type ModalCulto = { tipo: 'editar' } | { tipo: 'responsaveis' } | { tipo: 'realizacao' } | { tipo: 'visitante' } | { tipo: 'escala' } | { tipo: 'cadastrar'; visitante: CultoVisitanteResponse };
+type ModalCulto = { tipo: 'editar' } | { tipo: 'responsaveis' } | { tipo: 'realizacao' } | { tipo: 'visitante' } | { tipo: 'escala' } | { tipo: 'mensagem' } | { tipo: 'cadastrar'; visitante: CultoVisitanteResponse };
 
 export function CultoDetalhe() {
   const { id } = useParams();
@@ -85,7 +89,7 @@ function Detalhe({ culto: c, onAtualizado }: { culto: CultoResponse; onAtualizad
             {c.titulo && <span className="muted small">{c.tipoCulto}</span>}
             <BadgeStatusCulto status={c.status} />
           </div>
-          <h1 className={cancelado ? 'riscado' : ''}>{titulo}</h1>
+          <div className="titulo-com-ajuda"><h1 className={cancelado ? 'riscado' : ''}>{titulo}</h1><BotaoAjuda ajuda={ajudaCulto({ gestao, financeiro, escalas: gerenciaAlgum, louvor: podeLouvor })} /></div>
           <div className="culto-meta">
             <span><CalendarClock size={15} aria-hidden="true" /> <span>{maiuscula(formatarDataExtenso(c.inicio))}, {formatarHora(c.inicio)}–{formatarHora(c.fim)}</span></span>
             <span><MapPin size={15} aria-hidden="true" /> {c.local}{congregacaoFixa ? '' : ` · ${c.congregacao}`}</span>
@@ -200,7 +204,12 @@ function Detalhe({ culto: c, onAtualizado }: { culto: CultoResponse; onAtualizad
           <section className="card">
             <div className="card-header">
               <h3>Escalas</h3>
-              {gerenciaAlgum && c.status === 'Agendado' && !comecou && <Botao variante="soft" tamanho="sm" icone={<Plus size={15} />} onClick={() => setModal({ tipo: 'escala' })}>Montar</Botao>}
+              {gerenciaAlgum && c.status === 'Agendado' && !comecou && (
+                <div className="row" style={{ gap: 8 }}>
+                  {c.escalas.some(e => e.pessoas > 0) && <Botao variante="ghost" tamanho="sm" icone={<IconeWhatsApp size={15} />} onClick={() => setModal({ tipo: 'mensagem' })}>Gerar mensagem</Botao>}
+                  <Botao variante="soft" tamanho="sm" icone={<Plus size={15} />} onClick={() => setModal({ tipo: 'escala' })}>Montar</Botao>
+                </div>
+              )}
             </div>
             {c.escalas.length === 0 ? <EmptyState compacto icone={Users} titulo="Nenhuma escala para este culto" descricao="As escalas são montadas pelos ministérios." />
               : (
@@ -247,6 +256,7 @@ function Detalhe({ culto: c, onAtualizado }: { culto: CultoResponse; onAtualizad
       {modal?.tipo === 'realizacao' && <RealizacaoModal culto={c} onFechar={() => setModal(null)} onSalvo={salvo} />}
       {modal?.tipo === 'visitante' && <VisitanteModal culto={c} onFechar={() => setModal(null)} onSalvo={v => { onAtualizado({ ...c, visitantes: [...c.visitantes, v] }); setModal(null); }} />}
       {modal?.tipo === 'escala' && <EscalaFormModal cultoId={c.id} onFechar={() => setModal(null)} onSalvo={e => navigate(`/escalas/${e.id}`)} />}
+      {modal?.tipo === 'mensagem' && <MensagemCultoModal escalas={c.escalas} onFechar={() => setModal(null)} />}
       {modal?.tipo === 'cadastrar' && <CadastrarVisitanteModal culto={c} visitante={modal.visitante} onFechar={() => setModal(null)}
         onSalvo={v => { onAtualizado({ ...c, visitantes: c.visitantes.map(x => (x.id === v.id ? v : x)) }); setModal(null); }} />}
     </div>

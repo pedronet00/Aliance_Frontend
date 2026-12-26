@@ -16,6 +16,7 @@ import { ministerioService } from '../../../infrastructure/api/ministerioService
 import { errorMessage } from '../../../utils/apiErrors';
 import { formatarNumero } from '../../../utils/formatters';
 import { linkSeguro } from '../../../utils/louvor';
+import { ajudaComunicado } from '../../ajuda/administracao';
 import { Botao } from '../../components/comum/Botao';
 import { Campo } from '../../components/comum/Campo';
 import { Modal } from '../../components/comum/Modal';
@@ -96,7 +97,7 @@ export function EnviarComunicado() {
 
   return (
     <div className="page">
-      <PageHeader titulo="Enviar comunicado" descricao="Um e-mail da igreja para todos ou para um grupo. Cada pessoa recebe o seu, com o próprio nome."
+      <PageHeader ajuda={ajudaComunicado()} titulo="Enviar comunicado" descricao="Um e-mail da igreja para todos ou para um grupo. Cada pessoa recebe o seu, com o próprio nome."
         acoes={pode('Administracao') && <Link to="/emails?categoria=Comunicado" className="btn btn-secondary">Comunicados enviados</Link>} />
       {resultado && <Resultado {...resultado} verLog={pode('Administracao')} />}
       <form className="comunicado-grade" onSubmit={revisar} noValidate>

@@ -5,6 +5,7 @@ import { useAuth } from '../../../application/contexts/AuthContext';
 import { useFetch } from '../../../application/hooks/useFetch';
 import { useFiltrosUrl } from '../../../application/hooks/useFiltrosUrl';
 import { ministerioService } from '../../../infrastructure/api/ministerioService';
+import { ajudaMinisterios } from '../../ajuda/ministerios';
 import { Badge } from '../../components/comum/Badge';
 import { Botao } from '../../components/comum/Botao';
 import { Esqueleto } from '../../components/comum/Carregando';
@@ -30,7 +31,7 @@ export function Ministerios() {
 
   return (
     <div className="page">
-      <PageHeader titulo="Ministérios" descricao="Equipes da igreja, as funções de cada uma e quem participa." acoes={novo} />
+      <PageHeader ajuda={ajudaMinisterios(gestao)} titulo="Ministérios" descricao="Equipes da igreja, as funções de cada uma e quem participa." acoes={novo} />
       <div className="card">
         <div className="card-header">
           <label className="check small"><input type="checkbox" checked={incluirInativos} onChange={e => definir({ inativos: e.target.checked ? '1' : null })} /> Mostrar desativados</label>

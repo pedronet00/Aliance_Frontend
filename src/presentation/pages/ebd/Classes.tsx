@@ -7,6 +7,7 @@ import { useFiltrosUrl } from '../../../application/hooks/useFiltrosUrl';
 import { useMinhasClasses } from '../../../application/hooks/useMinhasClasses';
 import { ebdService } from '../../../infrastructure/api/ebdService';
 import { descreverFaixa } from '../../../utils/ebd';
+import { ajudaClasses } from '../../ajuda/ebd';
 import { Badge } from '../../components/comum/Badge';
 import { Botao } from '../../components/comum/Botao';
 import { Esqueleto } from '../../components/comum/Carregando';
@@ -30,7 +31,7 @@ export function Classes() {
 
   return (
     <div className="page">
-      <PageHeader titulo="Classes da EBD" descricao="Turmas da Escola Bíblica, com professores, alunos e chamada." acoes={nova} />
+      <PageHeader ajuda={ajudaClasses(gestao)} titulo="Classes da EBD" descricao="Turmas da Escola Bíblica, com professores, alunos e chamada." acoes={nova} />
       <div className="card">
         <div className="card-header">
           <label className="check small"><input type="checkbox" checked={incluirInativas} onChange={e => definir({ inativas: e.target.checked ? '1' : null })} /> Mostrar desativadas</label>

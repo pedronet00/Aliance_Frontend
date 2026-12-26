@@ -10,6 +10,7 @@ import type { AvisoEscala as Aviso } from '../../../domain/models/ministerio';
 import { opcoes, ROTULO_STATUS_ESCALA } from '../../../domain/models/rotulos';
 import { escalaService, ministerioService } from '../../../infrastructure/api/ministerioService';
 import { formatarDiaCurto, formatarHora, hojeIso, lerDataLocal, paraDataIso } from '../../../utils/formatters';
+import { ajudaEscalas } from '../../ajuda/escalas';
 import { Botao } from '../../components/comum/Botao';
 import { Campo } from '../../components/comum/Campo';
 import { Esqueleto } from '../../components/comum/Carregando';
@@ -53,7 +54,7 @@ export function Escalas() {
 
   return (
     <div className="page">
-      <PageHeader titulo="Escalas" descricao="Quem serve em cada culto e quem já confirmou presença." acoes={nova} />
+      <PageHeader ajuda={ajudaEscalas(gerenciaAlgum)} titulo="Escalas" descricao="Quem serve em cada culto e quem já confirmou presença." acoes={nova} />
       {avisoExclusao && <AvisoEscala titulo="Escala excluída." aviso={avisoExclusao} onFechar={() => navigate('.', { replace: true, state: null })} />}
       <div className="card">
         <div className="card-body toolbar">

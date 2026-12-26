@@ -10,6 +10,7 @@ import { confirmAction } from '../../../utils/alerts';
 import { tratarErro } from '../../../utils/apiErrors';
 import { descreverFaixa } from '../../../utils/ebd';
 import { formatarData, formatarDiaCurto, formatarMoeda, formatarTelefone } from '../../../utils/formatters';
+import { ajudaClasse } from '../../ajuda/ebd';
 import { Badge } from '../../components/comum/Badge';
 import { Botao } from '../../components/comum/Botao';
 import { Esqueleto } from '../../components/comum/Carregando';
@@ -56,7 +57,7 @@ function Detalhe({ classe: c, onAtualizada }: { classe: ClasseResponse; onAtuali
 
   return (
     <div className="page">
-      <PageHeader voltar={{ para: '/ebd/classes', rotulo: 'Classes' }} titulo={<>{c.nome} {!c.ativa && <Badge>Desativada</Badge>}</>}
+      <PageHeader ajuda={ajudaClasse(gestao)} voltar={{ para: '/ebd/classes', rotulo: 'Classes' }} titulo={<>{c.nome} {!c.ativa && <Badge>Desativada</Badge>}</>}
         descricao={[c.congregacao, descreverFaixa(c.idadeMinima, c.idadeMaxima), c.local].filter(Boolean).join(' · ')}
         acoes={<>
           {gestao && <Botao variante={c.ativa ? 'danger-ghost' : 'secondary'} icone={<Power size={16} />} onClick={alternar}>{c.ativa ? 'Desativar' : 'Reativar'}</Botao>}

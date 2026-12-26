@@ -11,6 +11,7 @@ import { opcoes, ROTULO_ESTADO_CIVIL, ROTULO_FORMA_ADMISSAO, ROTULO_SEXO, ROTULO
 import { cargoService, membroService } from '../../../infrastructure/api/membroService';
 import { ENDERECO_VAZIO, enderecoParaApi, enderecoParaForm, validarEndereco, type EnderecoForm } from '../../../utils/endereco';
 import { lerMoeda, mascaraCpf, mascaraMoeda, mascaraTelefone, moedaParaCampo } from '../../../utils/masks';
+import { ajudaMembroForm } from '../../ajuda/membros';
 import { Botao } from '../../components/comum/Botao';
 import { Campo } from '../../components/comum/Campo';
 import { CamposEndereco } from '../../components/comum/CamposEndereco';
@@ -144,6 +145,7 @@ function Formulario({ membro }: { membro: MembroResponse | null }) {
   return (
     <div className="page page-narrow">
       <PageHeader
+        ajuda={ajudaMembroForm(editando)}
         titulo={editando ? `Editar ${membro.nome}` : 'Novo cadastro'}
         descricao={editando ? 'Situação, status, cargo, congregação e dízimo são alterados pela ficha, para ficar no histórico.' : 'Cadastre membros, congregados e visitantes. Só nome e sexo são obrigatórios.'}
         voltar={editando ? { para: `/membros/${membro.id}`, rotulo: 'Voltar para a ficha' } : { para: '/membros', rotulo: 'Membros' }}

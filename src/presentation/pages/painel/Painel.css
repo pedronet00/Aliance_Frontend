@@ -54,6 +54,8 @@
 
 /* Pessoas */
 .lista-pessoas li { display: flex; align-items: center; gap: 12px; padding: 10px 20px; }
+/* Cerca de 6 pessoas e meia: a linha cortada mostra que há mais. */
+.lista-pessoas-rolagem { max-height: 410px; overflow-y: auto; scrollbar-width: thin; }
 .pessoa-info { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .pessoa-nome { font-weight: 600; color: var(--ink); }
 .pessoa-sub { font-size: 0.8rem; color: var(--ink-2); text-transform: none; }

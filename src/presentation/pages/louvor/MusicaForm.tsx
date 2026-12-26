@@ -7,6 +7,7 @@ import { usePodeLouvor } from '../../../application/hooks/usePodeLouvor';
 import type { MusicaResponse } from '../../../domain/models/louvor';
 import { musicaService } from '../../../infrastructure/api/musicaService';
 import { linkSeguro } from '../../../utils/louvor';
+import { ajudaMusicaForm } from '../../ajuda/musicas';
 import { Botao } from '../../components/comum/Botao';
 import { Campo } from '../../components/comum/Campo';
 import { Esqueleto } from '../../components/comum/Carregando';
@@ -70,7 +71,7 @@ function Formulario({ musica }: { musica?: MusicaResponse }) {
 
   return (
     <div className="page page-narrow">
-      <PageHeader voltar={{ para: voltar, rotulo: musica ? 'Voltar para a música' : 'Músicas' }} titulo={musica ? `Editar ${musica.titulo}` : 'Nova música'} descricao="Só o título é obrigatório." />
+      <PageHeader ajuda={ajudaMusicaForm()} voltar={{ para: voltar, rotulo: musica ? 'Voltar para a música' : 'Músicas' }} titulo={musica ? `Editar ${musica.titulo}` : 'Nova música'} descricao="Só o título é obrigatório." />
       <form className="card card-body stack" onSubmit={salvar} noValidate>
         <div className="form-grid">
           <Campo rotulo="Título" obrigatorio className="col-6" erro={erros.titulo}>{p => <input {...p} className="input" maxLength={200} autoFocus={!musica} value={form.titulo} onChange={e => set('titulo', e.target.value)} />}</Campo>

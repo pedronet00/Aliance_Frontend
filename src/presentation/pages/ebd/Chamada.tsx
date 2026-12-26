@@ -14,6 +14,7 @@ import { tratarErro } from '../../../utils/apiErrors';
 import { ultimoDomingo } from '../../../utils/ebd';
 import { formatarDataExtenso, hojeIso } from '../../../utils/formatters';
 import { lerMoeda, mascaraMoeda, moedaParaCampo } from '../../../utils/masks';
+import { ajudaChamada } from '../../ajuda/ebd';
 import { Badge } from '../../components/comum/Badge';
 import { Botao } from '../../components/comum/Botao';
 import { BuscaMembro, type MembroSelecionado } from '../../components/comum/BuscaMembro';
@@ -88,7 +89,7 @@ export function Chamada() {
   const pronto = !carregando && dados.data === data;
   return (
     <div className="page page-narrow">
-      <PageHeader voltar={{ para: `/ebd/classes/${classe.id}`, rotulo: classe.nome }} titulo="Chamada" descricao={`${classe.nome} · ${formatarDataExtenso(data)}`} />
+      <PageHeader ajuda={ajudaChamada()} voltar={{ para: `/ebd/classes/${classe.id}`, rotulo: classe.nome }} titulo="Chamada" descricao={`${classe.nome} · ${formatarDataExtenso(data)}`} />
       {pronto ? <Editor key={data} dados={dados} chaveRascunho={`@Aliance:chamada:${usuario?.id}:${classe.id}:${data}`} hoje={hoje} onData={d => definir({ data: d })} onSalva={aula => definirData({ ...dados, aula })} onExcluida={recarregar} />
         : <div className="card"><Esqueleto linhas={6} /></div>}
     </div>

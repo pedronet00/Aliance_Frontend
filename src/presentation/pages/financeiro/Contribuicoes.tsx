@@ -10,6 +10,7 @@ import type { FiltroContribuicoes } from '../../../domain/models/financeiro';
 import { opcoes, ROTULO_FORMA_PAGAMENTO, ROTULO_STATUS_CONTRIBUICAO, ROTULO_TIPO_CONTRIBUICAO } from '../../../domain/models/rotulos';
 import { contribuicaoService } from '../../../infrastructure/api/contribuicaoService';
 import { formatarCompetencia, formatarData, formatarMoeda } from '../../../utils/formatters';
+import { ajudaContribuicoes } from '../../ajuda/financeiro';
 import { Esqueleto } from '../../components/comum/Carregando';
 import { EmptyState } from '../../components/comum/EmptyState';
 import { ErroCarregamento } from '../../components/comum/ErroCarregamento';
@@ -58,6 +59,7 @@ export function Contribuicoes() {
   return (
     <div className="page">
       <PageHeader
+        ajuda={ajudaContribuicoes()}
         titulo="Contribuições"
         descricao="Tudo o que entrou, com recibo. Estornos ficam registrados e não somam no total."
         acoes={<Link to="/financeiro/lancar" className="btn btn-primary"><Plus size={17} /> Lançar contribuição</Link>}

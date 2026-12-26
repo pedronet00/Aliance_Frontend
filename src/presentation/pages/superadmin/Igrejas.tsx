@@ -10,6 +10,7 @@ import { igrejaService } from '../../../infrastructure/api/igrejaService';
 import { confirmAction } from '../../../utils/alerts';
 import { errorMessage } from '../../../utils/apiErrors';
 import { formatarDataUtc } from '../../../utils/formatters';
+import { ajudaIgrejas } from '../../ajuda/geral';
 import { Badge } from '../../components/comum/Badge';
 import { Botao } from '../../components/comum/Botao';
 import { Esqueleto } from '../../components/comum/Carregando';
@@ -68,6 +69,7 @@ export function Igrejas() {
   return (
     <div className="page">
       <PageHeader
+        ajuda={ajudaIgrejas()}
         titulo="Igrejas"
         descricao="Igrejas atendidas pelo Aliance. Entre numa igreja para ver o sistema como ela."
         acoes={<Botao icone={<Plus size={17} />} onClick={() => setNovaAberta(true)}>Nova igreja</Botao>}

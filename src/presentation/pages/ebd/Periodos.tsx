@@ -8,6 +8,7 @@ import { ebdService } from '../../../infrastructure/api/ebdService';
 import { confirmAction } from '../../../utils/alerts';
 import { tratarErro } from '../../../utils/apiErrors';
 import { formatarData, formatarDiaCurto } from '../../../utils/formatters';
+import { ajudaPeriodos } from '../../ajuda/ebd';
 import { Badge } from '../../components/comum/Badge';
 import { Botao } from '../../components/comum/Botao';
 import { Esqueleto } from '../../components/comum/Carregando';
@@ -42,7 +43,7 @@ export function Periodos() {
 
   return (
     <div className="page page-narrow">
-      <PageHeader titulo="Lições da EBD" descricao="Trimestres da Escola Bíblica, com o tema, a revista e as lições." acoes={novo} />
+      <PageHeader ajuda={ajudaPeriodos(gestao)} titulo="Lições da EBD" descricao="Trimestres da Escola Bíblica, com o tema, a revista e as lições." acoes={novo} />
       {erro ? <div className="card"><ErroCarregamento erro={erro} onTentar={recarregar} /></div>
         : !data ? <div className="card"><Esqueleto linhas={5} /></div>
         : data.length === 0 ? <div className="card"><EmptyState icone={BookOpen} titulo="Nenhum período cadastrado" descricao={gestao ? 'Cadastre o trimestre e as lições. A chamada do dia já sugere a lição.' : 'A secretaria cadastra os trimestres e as lições.'} acao={novo} /></div>

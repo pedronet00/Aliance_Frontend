@@ -1,0 +1,13 @@
+/* Cores do próprio WhatsApp, de propósito fora da paleta do sistema. */
+.previa-whats { background: #efeae2; border: 1px solid var(--line); border-radius: 10px; padding: 16px 14px; min-height: 120px; max-height: 420px; overflow-y: auto; }
+.previa-whats-balao { position: relative; width: fit-content; max-width: 94%; margin-left: auto; padding: 7px 10px 6px; background: #d9fdd3; color: #111b21; border-radius: 8px 0 8px 8px; box-shadow: 0 1px 1px rgb(11 20 26 / 13%); font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 0.89rem; line-height: 1.4; }
+.previa-whats-balao::after { content: ''; position: absolute; top: 0; right: -8px; border-top: 9px solid #d9fdd3; border-right: 8px solid transparent; }
+.previa-whats-texto { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.previa-whats-texto strong { font-weight: 700; }
+.previa-whats-hora { display: flex; justify-content: flex-end; align-items: center; gap: 4px; margin-top: 2px; color: #667781; font-size: 0.7rem; }
+.previa-whats-hora svg { color: #53bdeb; }
+.previa-whats-vazia { margin: 0; text-align: center; color: #54656f; font-size: 0.85rem; }
+
+.mensagem-escala-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.mensagem-escala-previa { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+@media (max-width: 720px) { .mensagem-escala-grade { grid-template-columns: minmax(0, 1fr); } }

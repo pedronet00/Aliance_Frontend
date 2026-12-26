@@ -12,6 +12,7 @@ import { escalaService, ministerioService } from '../../../infrastructure/api/mi
 import { confirmAction } from '../../../utils/alerts';
 import { tratarErro } from '../../../utils/apiErrors';
 import { formatarData, formatarDiaCurto, formatarHora, formatarTelefone } from '../../../utils/formatters';
+import { ajudaMinisterio } from '../../ajuda/ministerios';
 import { Badge } from '../../components/comum/Badge';
 import { Botao } from '../../components/comum/Botao';
 import { Campo } from '../../components/comum/Campo';
@@ -74,6 +75,7 @@ function Detalhe({ ministerio: m, onAtualizado }: { ministerio: MinisterioRespon
   return (
     <div className="page">
       <PageHeader
+        ajuda={ajudaMinisterio(gerencia, gestao)}
         voltar={{ para: '/ministerios', rotulo: 'Ministérios' }}
         titulo={<span className="ministerio-titulo">{m.nome}{m.ehLouvor && <Badge tom="brand"><Music size={12} aria-hidden="true" /> Louvor</Badge>}{!m.ativo && <Badge ponto>Desativado</Badge>}</span>}
         descricao={<>{m.congregacaoNome ?? 'Atende a igreja toda'}{m.descricao && <> · {m.descricao}</>}</>}

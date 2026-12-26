@@ -12,6 +12,7 @@ import { usuarioService } from '../../../infrastructure/api/usuarioService';
 import { confirmAction } from '../../../utils/alerts';
 import { tratarErro } from '../../../utils/apiErrors';
 import { formatarDataHoraUtc } from '../../../utils/formatters';
+import { ajudaUsuarios } from '../../ajuda/administracao';
 import { UsuarioFormModal } from '../../components/admin/UsuarioFormModal';
 import { Badge } from '../../components/comum/Badge';
 import { Botao } from '../../components/comum/Botao';
@@ -53,7 +54,7 @@ export function Usuarios() {
 
   return (
     <div className="page">
-      <PageHeader titulo="Usuários" descricao="Quem entra no sistema e o que cada pessoa pode fazer." acoes={convidar} />
+      <PageHeader ajuda={ajudaUsuarios()} titulo="Usuários" descricao="Quem entra no sistema e o que cada pessoa pode fazer." acoes={convidar} />
       <div className="card">
         <div className="card-header usuarios-filtros">
           <div className="input-group" style={{ maxWidth: 360, flex: '1 1 220px' }}><Search size={16} aria-hidden="true" /><input type="search" className="input" aria-label="Buscar usuário" placeholder="Nome ou e-mail" value={texto} onChange={e => setTexto(e.target.value)} /></div>

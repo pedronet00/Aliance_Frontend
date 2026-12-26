@@ -14,8 +14,8 @@
 .acesso-marca-frase { font-size: 1.45rem; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em; }
 .acesso-marca-sub { margin-top: 12px; color: var(--on-plum-2); }
 
-.acesso-conteudo { display: flex; align-items: center; justify-content: center; padding: 32px 20px; }
-.acesso-cartao { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 6px; }
+.acesso-conteudo { display: flex; flex-direction: column; align-items: center; padding: 32px 20px 8px; }
+.acesso-cartao { margin: auto 0; width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 6px; }
 .acesso-cartao h1 { font-size: 1.6rem; }
 .acesso-descricao { color: var(--ink-2); margin-bottom: 18px; }
 .acesso-logo-mobile { display: none; align-self: flex-start; height: 28px; width: auto; margin-bottom: 28px; }
@@ -32,5 +32,6 @@
   .acesso-logo-mobile.so-claro { display: block; }
   [data-theme='dark'] .acesso-logo-mobile.so-claro { display: none; }
   [data-theme='dark'] .acesso-logo-mobile.so-escuro { display: block; }
-  .acesso-conteudo { align-items: flex-start; padding-top: 12vh; }
+  .acesso-conteudo { padding-top: 12vh; }
+  .acesso-cartao { margin-top: 0; }
 }

@@ -12,6 +12,7 @@ import type { StatusCulto } from '../../../domain/models/enums';
 import { opcoes, ROTULO_STATUS_CULTO } from '../../../domain/models/rotulos';
 import { cultoService, tipoCultoService } from '../../../infrastructure/api/cultoService';
 import { formatarHora, lerDataLocal, nomeDoMes, paraDataIso } from '../../../utils/formatters';
+import { ajudaCultos } from '../../ajuda/cultos';
 import { Esqueleto } from '../../components/comum/Carregando';
 import { EmptyState } from '../../components/comum/EmptyState';
 import { ErroCarregamento } from '../../components/comum/ErroCarregamento';
@@ -64,6 +65,7 @@ export function Cultos() {
   return (
     <div className="page">
       <PageHeader
+        ajuda={ajudaCultos(gestao)}
         titulo="Cultos"
         descricao="Agenda de cultos, quem prega, público e visitantes."
         acoes={gestao && <>

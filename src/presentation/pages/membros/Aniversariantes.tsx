@@ -7,6 +7,7 @@ import type { Id } from '../../../domain/models/common';
 import type { AniversarianteResponse } from '../../../domain/models/membro';
 import { membroService } from '../../../infrastructure/api/membroService';
 import { formatarTelefone, nomeDoMes } from '../../../utils/formatters';
+import { ajudaAniversariantes } from '../../ajuda/membros';
 import { Avatar } from '../../components/comum/Avatar';
 import { Badge } from '../../components/comum/Badge';
 import { Esqueleto } from '../../components/comum/Carregando';
@@ -35,7 +36,7 @@ export function Aniversariantes() {
 
   return (
     <div className="page page-narrow">
-      <PageHeader titulo="Aniversariantes" descricao="Quem faz aniversário no mês, para lembrar e celebrar." voltar={{ para: '/membros', rotulo: 'Membros' }} />
+      <PageHeader ajuda={ajudaAniversariantes()} titulo="Aniversariantes" descricao="Quem faz aniversário no mês, para lembrar e celebrar." voltar={{ para: '/membros', rotulo: 'Membros' }} />
 
       <div className="card card-body row" style={{ justifyContent: 'space-between' }}>
         <div className="seletor-mes" role="group" aria-label="Mês">

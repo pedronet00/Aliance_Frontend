@@ -6,6 +6,7 @@ import { useFetch } from '../../../application/hooks/useFetch';
 import { useFiltrosUrl } from '../../../application/hooks/useFiltrosUrl';
 import { musicaService } from '../../../infrastructure/api/musicaService';
 import { formatarData, hojeIso, paraDataIso } from '../../../utils/formatters';
+import { ajudaMaisTocadas } from '../../ajuda/musicas';
 import { Esqueleto } from '../../components/comum/Carregando';
 import { EmptyState } from '../../components/comum/EmptyState';
 import { ErroCarregamento } from '../../components/comum/ErroCarregamento';
@@ -27,7 +28,7 @@ export function MaisTocadas() {
 
   return (
     <div className="page page-narrow">
-      <PageHeader voltar={{ para: '/louvor/musicas', rotulo: 'Músicas' }} titulo="Mais tocadas" descricao={`As ${TOP} músicas mais usadas nos cultos do período.`} />
+      <PageHeader ajuda={ajudaMaisTocadas()} voltar={{ para: '/louvor/musicas', rotulo: 'Músicas' }} titulo="Mais tocadas" descricao={`As ${TOP} músicas mais usadas nos cultos do período.`} />
       <div className="card">
         <div className="card-header"><SeletorPeriodo valor={{ de, ate }} onChange={p => definir({ de: p.de, ate: p.ate })} /></div>
         {erro ? <ErroCarregamento erro={erro} onTentar={recarregar} />

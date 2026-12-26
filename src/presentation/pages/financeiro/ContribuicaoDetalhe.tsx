@@ -9,6 +9,7 @@ import { confirmAction, promptText } from '../../../utils/alerts';
 import { errorMessage, tratarErro } from '../../../utils/apiErrors';
 import { abrirArquivo, baixarArquivo } from '../../../utils/arquivos';
 import { formatarCompetencia, formatarData, formatarDataHoraUtc, formatarMoeda } from '../../../utils/formatters';
+import { ajudaContribuicao } from '../../ajuda/financeiro';
 import { Botao } from '../../components/comum/Botao';
 import { Esqueleto } from '../../components/comum/Carregando';
 import { ErroCarregamento } from '../../components/comum/ErroCarregamento';
@@ -76,6 +77,7 @@ export function ContribuicaoDetalhe() {
   return (
     <div className="page page-narrow">
       <PageHeader
+        ajuda={ajudaContribuicao()}
         titulo={`Recibo nº ${c.numero}`}
         descricao={`${ROTULO_TIPO_CONTRIBUICAO[c.tipo]} · lançado em ${formatarDataHoraUtc(c.dataCriacao)}`}
         voltar={{ para: '/financeiro/contribuicoes', rotulo: 'Contribuições' }}

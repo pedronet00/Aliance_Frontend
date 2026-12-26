@@ -7,6 +7,7 @@ import type { CargoResponse } from '../../../domain/models/membro';
 import { cargoService } from '../../../infrastructure/api/membroService';
 import { confirmAction } from '../../../utils/alerts';
 import { tratarErro } from '../../../utils/apiErrors';
+import { ajudaCargos } from '../../ajuda/membros';
 import { Badge } from '../../components/comum/Badge';
 import { Botao } from '../../components/comum/Botao';
 import { Campo } from '../../components/comum/Campo';
@@ -42,6 +43,7 @@ export function Cargos() {
   return (
     <div className="page page-narrow">
       <PageHeader
+        ajuda={ajudaCargos()}
         titulo="Cargos eclesiásticos"
         descricao="Pastor, presbítero, diácono... A ordem define como aparecem nas listas."
         voltar={{ para: '/membros', rotulo: 'Membros' }}

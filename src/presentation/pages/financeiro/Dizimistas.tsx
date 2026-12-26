@@ -7,6 +7,7 @@ import { useFiltrosUrl } from '../../../application/hooks/useFiltrosUrl';
 import type { RegularidadeDizimistaResponse } from '../../../domain/models/financeiro';
 import { contribuicaoService } from '../../../infrastructure/api/contribuicaoService';
 import { formatarCompetencia, formatarMoeda, nomeDoMes, nomeDoMesCurto } from '../../../utils/formatters';
+import { ajudaDizimistas } from '../../ajuda/financeiro';
 import { Badge } from '../../components/comum/Badge';
 import { Esqueleto } from '../../components/comum/Carregando';
 import { EmptyState } from '../../components/comum/EmptyState';
@@ -51,6 +52,7 @@ export function Dizimistas() {
   return (
     <div className="page">
       <PageHeader
+        ajuda={ajudaDizimistas()}
         titulo="Dizimistas"
         descricao="Quem está marcado como dizimista e em quais meses entregou o dízimo (pelo mês de referência)."
         voltar={{ para: '/financeiro/resumo', rotulo: 'Resumo financeiro' }}

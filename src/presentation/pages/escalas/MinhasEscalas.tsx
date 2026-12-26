@@ -9,6 +9,7 @@ import { escalaService } from '../../../infrastructure/api/ministerioService';
 import { promptText } from '../../../utils/alerts';
 import { tratarErro } from '../../../utils/apiErrors';
 import { formatarHora, lerDataLocal, nomeDoMesCurto } from '../../../utils/formatters';
+import { ajudaMinhasEscalas } from '../../ajuda/escalas';
 import { Botao } from '../../components/comum/Botao';
 import { Esqueleto } from '../../components/comum/Carregando';
 import { EmptyState } from '../../components/comum/EmptyState';
@@ -26,7 +27,7 @@ export function MinhasEscalas() {
   const membroId = usuario?.membroId;
   return (
     <div className="page page-narrow">
-      <PageHeader titulo="Minhas escalas" descricao="Confirme se você vai servir ou avise que não pode." />
+      <PageHeader ajuda={ajudaMinhasEscalas()} titulo="Minhas escalas" descricao="Confirme se você vai servir ou avise que não pode." />
       {membroId ? <><Lista /><AbaIndisponibilidades membroId={membroId} podeEditar proprio /></> : (
         <div className="card"><EmptyState icone={UserX} titulo="Seu usuário não está ligado a um cadastro de membro" descricao="Peça ao administrador da igreja para vincular seu usuário ao seu cadastro. Depois disso, suas escalas aparecem aqui." /></div>
       )}

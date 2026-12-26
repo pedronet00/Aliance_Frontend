@@ -10,6 +10,7 @@ import { confirmAction } from '../../../utils/alerts';
 import { tratarErro } from '../../../utils/apiErrors';
 import { formatarData } from '../../../utils/formatters';
 import { linkSeguro } from '../../../utils/louvor';
+import { ajudaMusicaFicha } from '../../ajuda/musicas';
 import { Badge } from '../../components/comum/Badge';
 import { Botao } from '../../components/comum/Botao';
 import { Esqueleto } from '../../components/comum/Carregando';
@@ -47,7 +48,7 @@ function Ficha({ musica: m, onAtualizada }: { musica: MusicaResponse; onAtualiza
 
   return (
     <div className="page">
-      <PageHeader voltar={{ para: '/louvor/musicas', rotulo: 'Músicas' }} titulo={<>{m.titulo} {!m.ativa && <Badge>Desativada</Badge>}</>} descricao={m.artista}
+      <PageHeader ajuda={ajudaMusicaFicha(podeLouvor)} voltar={{ para: '/louvor/musicas', rotulo: 'Músicas' }} titulo={<>{m.titulo} {!m.ativa && <Badge>Desativada</Badge>}</>} descricao={m.artista}
         acoes={podeLouvor && <>
           <Botao variante={m.ativa ? 'danger-ghost' : 'secondary'} icone={<Power size={16} />} onClick={alternar}>{m.ativa ? 'Desativar' : 'Reativar'}</Botao>
           <Link to={`/louvor/musicas/${m.id}/editar`} className="btn btn-secondary"><Pencil size={16} /> Editar</Link>

@@ -8,6 +8,7 @@ import { useFiltrosUrl } from '../../../application/hooks/useFiltrosUrl';
 import { ebdService } from '../../../infrastructure/api/ebdService';
 import { FALTAS_ALERTA, ultimoDomingo } from '../../../utils/ebd';
 import { formatarDataExtenso, formatarMoeda, formatarNumero, formatarPercentual, hojeIso, lerDataLocal, paraDataIso } from '../../../utils/formatters';
+import { ajudaRelatoriosEbd } from '../../ajuda/ebd';
 import { Badge } from '../../components/comum/Badge';
 import { Esqueleto } from '../../components/comum/Carregando';
 import { EmptyState } from '../../components/comum/EmptyState';
@@ -24,7 +25,7 @@ export function RelatoriosEbd() {
   const aba = params.get('aba') === 'frequencia' ? 'frequencia' : 'domingo';
   return (
     <div className="page">
-      <PageHeader titulo="Relatórios da EBD" descricao="O domingo por classe e a frequência de cada aluno." />
+      <PageHeader ajuda={ajudaRelatoriosEbd()} titulo="Relatórios da EBD" descricao="O domingo por classe e a frequência de cada aluno." />
       <Tabs idBase="ebd" rotulo="Relatórios" ativa={aba} onMudar={a => definir({ aba: a === 'domingo' ? null : a })} abas={[{ id: 'domingo', rotulo: 'Domingo' }, { id: 'frequencia', rotulo: 'Frequência' }]} />
       <div role="tabpanel" id={`ebd-painel-${aba}`} aria-labelledby={`ebd-aba-${aba}`} className="stack">{aba === 'domingo' ? <Domingo /> : <Frequencia />}</div>
     </div>

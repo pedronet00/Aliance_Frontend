@@ -12,14 +12,18 @@ import { escalaService, ministerioService } from '../../../infrastructure/api/mi
 import { confirmAction } from '../../../utils/alerts';
 import { errorMessage, tratarErro } from '../../../utils/apiErrors';
 import { formatarDataExtenso, formatarDataHoraUtc, formatarHora, lerDataLocal } from '../../../utils/formatters';
+import { ajudaEscala } from '../../ajuda/escalas';
+import { BotaoAjuda } from '../../components/comum/BotaoAjuda';
 import { Badge } from '../../components/comum/Badge';
 import { Botao } from '../../components/comum/Botao';
 import { Esqueleto } from '../../components/comum/Carregando';
 import { EmptyState } from '../../components/comum/EmptyState';
 import { ErroCarregamento } from '../../components/comum/ErroCarregamento';
+import { IconeWhatsApp } from '../../components/comum/IconeWhatsApp';
 import { AvisoEscala } from '../../components/escalas/AvisoEscala';
 import { BadgeConfirmacao, BadgeStatusEscala } from '../../components/escalas/BadgesEscala';
 import { EscalaFormModal } from '../../components/escalas/EscalaFormModal';
+import { MensagemEscalaModal } from '../../components/escalas/MensagemEscalaModal';
 import '../../components/escalas/Escalas.css';
 
 const maiuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -39,6 +43,7 @@ function Detalhe({ escala: e, onAtualizado, onRecarregar }: { escala: EscalaResp
   const { podeLouvor } = usePodeLouvor();
   const { podeGerenciar } = useGestaoMinisterios();
   const [editando, setEditando] = useState(false);
+  const [mensagem, setMensagem] = useState(false);
   const [publicando, setPublicando] = useState(false);
   const [reenviando, setReenviando] = useState<Id | 'todos' | null>(null);
   const [aviso, setAviso] = useState<{ titulo: string; dados: Aviso; podeReenviar?: boolean } | null>(null);
@@ -58,6 +63,7 @@ function Detalhe({ escala: e, onAtualizado, onRecarregar }: { escala: EscalaResp
   const equipe = [...new Map(e.itens.map(i => [i.membroId, i])).values()];
   const naoAvisados = equipe.filter(i => i.temEmail && !i.notificadoEm);
   const recusas = membrosCom('Recusado');
+  const recusados = e.itens.filter(i => i.confirmacao === 'Recusado').length;
 
   // Funções atuais do ministério + as removidas que ainda têm gente nesta escala.
   const atuais = ministerio?.funcoes ?? [];
@@ -127,7 +133,7 @@ function Detalhe({ escala: e, onAtualizado, onRecarregar }: { escala: EscalaResp
       <header className="card escala-cabecalho">
         <div className="escala-cabecalho-info">
           <div className="row" style={{ gap: 8 }}><Link to={`/ministerios/${e.ministerioId}`} className="small">{e.ministerio}</Link><BadgeStatusEscala status={e.status} /></div>
-          <h1>{e.evento}</h1>
+          <div className="titulo-com-ajuda"><h1>{e.evento}</h1><BotaoAjuda ajuda={ajudaEscala(gerencia)} /></div>
           <div className="escala-meta">
             <span><CalendarClock size={15} aria-hidden="true" /> {maiuscula(formatarDataExtenso(e.inicio))}, {formatarHora(e.inicio)}</span>
             {e.local && <span><MapPin size={15} aria-hidden="true" /> {e.local}</span>}
@@ -140,6 +146,7 @@ function Detalhe({ escala: e, onAtualizado, onRecarregar }: { escala: EscalaResp
         {gerencia && !(publicada && passou) && (
           <div className="escala-acoes">
             <Botao variante="danger-ghost" icone={<Trash2 size={16} />} onClick={excluir}>Excluir</Botao>
+            {editavel && !passou && <Botao variante="secondary" icone={<IconeWhatsApp size={16} />} disabled={e.itens.length === recusados} title={e.itens.length === recusados ? 'Escale ao menos uma pessoa' : undefined} onClick={() => setMensagem(true)}>Gerar mensagem</Botao>}
             {editavel && <Botao variante="secondary" icone={<Pencil size={16} />} onClick={() => setEditando(true)}>Editar</Botao>}
             {editavel && !publicada && !passou && <Botao icone={<Send size={16} />} carregando={publicando} disabled={e.itens.length === 0} title={e.itens.length === 0 ? 'Escale ao menos uma pessoa' : undefined} onClick={publicar}>Publicar</Botao>}
           </div>
@@ -184,6 +191,7 @@ function Detalhe({ escala: e, onAtualizado, onRecarregar }: { escala: EscalaResp
           </div>
         )}
 
+      {mensagem && <MensagemEscalaModal escalas={[e]} onFechar={() => setMensagem(false)} />}
       {editando && <EscalaFormModal escala={e} onFechar={() => setEditando(false)} onSalvo={nova => { atualizar(nova, 'Mudança salva.', true); setEditando(false); }} />}
     </div>
   );

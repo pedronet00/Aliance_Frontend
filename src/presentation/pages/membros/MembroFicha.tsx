@@ -11,6 +11,8 @@ import { membroService } from '../../../infrastructure/api/membroService';
 import { confirmAction } from '../../../utils/alerts';
 import { tratarErro } from '../../../utils/apiErrors';
 import { formatarTelefone } from '../../../utils/formatters';
+import { ajudaMembroFicha } from '../../ajuda/membros';
+import { BotaoAjuda } from '../../components/comum/BotaoAjuda';
 import { Avatar } from '../../components/comum/Avatar';
 import { Badge } from '../../components/comum/Badge';
 import { Esqueleto } from '../../components/comum/Carregando';
@@ -92,7 +94,7 @@ function Ficha({ membro, onAtualizado }: { membro: MembroResponse; onAtualizado:
       <header className="card ficha-cabecalho">
         <Avatar nome={membro.nome} tamanho={64} />
         <div className="ficha-identidade">
-          <h1>{membro.nome}</h1>
+          <div className="titulo-com-ajuda"><h1>{membro.nome}</h1><BotaoAjuda ajuda={ajudaMembroFicha({ gestao, financeiro, indisponibilidade: podeIndisponibilidade })} /></div>
           <div className="ficha-badges">
             <BadgeSituacao situacao={membro.situacao} />
             <BadgeStatusMembro status={membro.status} />

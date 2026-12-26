@@ -16,6 +16,7 @@ import { errorMessage } from '../../../utils/apiErrors';
 import { abrirArquivo, baixarArquivo } from '../../../utils/arquivos';
 import { formatarHora, formatarMoeda, hojeIso } from '../../../utils/formatters';
 import { lerMoeda, mascaraMoeda } from '../../../utils/masks';
+import { ajudaLancarContribuicao } from '../../ajuda/financeiro';
 import { Botao } from '../../components/comum/Botao';
 import { BuscaMembro, type MembroSelecionado } from '../../components/comum/BuscaMembro';
 import { Campo } from '../../components/comum/Campo';
@@ -136,7 +137,7 @@ export function LancarContribuicao() {
 
   return (
     <div className="page page-narrow lancar">
-      <PageHeader titulo="Lançar contribuição" descricao="Dízimos, ofertas e outras entradas. Cada lançamento gera um recibo numerado." voltar={{ para: '/financeiro/contribuicoes', rotulo: 'Contribuições' }} />
+      <PageHeader ajuda={ajudaLancarContribuicao()} titulo="Lançar contribuição" descricao="Dízimos, ofertas e outras entradas. Cada lançamento gera um recibo numerado." voltar={{ para: '/financeiro/contribuicoes', rotulo: 'Contribuições' }} />
 
       {ultima && <ResultadoLancamento c={ultima} />}
 

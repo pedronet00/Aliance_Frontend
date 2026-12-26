@@ -10,6 +10,7 @@ import { congregacaoService } from '../../../infrastructure/api/igrejaService';
 import { confirmAction } from '../../../utils/alerts';
 import { tratarErro } from '../../../utils/apiErrors';
 import { formatarNumero, formatarTelefone } from '../../../utils/formatters';
+import { ajudaCongregacoes } from '../../ajuda/administracao';
 import { CongregacaoFormModal } from '../../components/admin/CongregacaoFormModal';
 import { Badge } from '../../components/comum/Badge';
 import { Botao } from '../../components/comum/Botao';
@@ -41,7 +42,7 @@ export function Congregacoes() {
 
   return (
     <div className="page">
-      <PageHeader titulo="Congregações" descricao="A sede e as congregações da igreja, com o dirigente de cada uma."
+      <PageHeader ajuda={ajudaCongregacoes()} titulo="Congregações" descricao="A sede e as congregações da igreja, com o dirigente de cada uma."
         acoes={!congregacaoFixa && <Botao icone={<Plus size={17} />} onClick={() => setModal({})}>Nova congregação</Botao>} />
       <div className="card">
         <div className="card-header"><label className="check small"><input type="checkbox" checked={incluirInativas} onChange={e => definir({ inativas: e.target.checked ? '1' : null })} /> Mostrar desativadas</label></div>

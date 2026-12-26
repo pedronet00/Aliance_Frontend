@@ -7,6 +7,7 @@ import { useFiltrosUrl } from '../../../application/hooks/useFiltrosUrl';
 import { ROTULO_FORMA_PAGAMENTO, ROTULO_TIPO_CONTRIBUICAO } from '../../../domain/models/rotulos';
 import { contribuicaoService } from '../../../infrastructure/api/contribuicaoService';
 import { formatarMoeda, formatarNumero } from '../../../utils/formatters';
+import { ajudaResumoFinanceiro } from '../../ajuda/financeiro';
 import { Esqueleto } from '../../components/comum/Carregando';
 import { EmptyState } from '../../components/comum/EmptyState';
 import { ErroCarregamento } from '../../components/comum/ErroCarregamento';
@@ -36,6 +37,7 @@ export function ResumoFinanceiro() {
   return (
     <div className="page">
       <PageHeader
+        ajuda={ajudaResumoFinanceiro()}
         titulo="Resumo financeiro"
         descricao="Entradas confirmadas no período. Estornos aparecem à parte."
         acoes={<>

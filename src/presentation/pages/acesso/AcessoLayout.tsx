@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import logoClara from '../../../assets/brand/logo-horizontal-clara.png';
 import logoEscura from '../../../assets/brand/logo-horizontal-escura.png';
+import { RodapeAgnus } from '../../components/comum/RodapeAgnus';
 import './Acesso.css';
 
 /** Moldura das telas públicas (entrar, esqueci a senha, definir senha). */
@@ -22,6 +23,7 @@ export function AcessoLayout({ titulo, descricao, children }: { titulo: string; 
           {descricao && <p className="acesso-descricao">{descricao}</p>}
           {children}
         </div>
+        <RodapeAgnus />
       </main>
     </div>
   );

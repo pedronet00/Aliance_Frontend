@@ -15,6 +15,7 @@ import { cultoService } from '../../../infrastructure/api/cultoService';
 import { musicaService } from '../../../infrastructure/api/musicaService';
 import { tratarErro } from '../../../utils/apiErrors';
 import { formatarData, formatarDataExtenso, formatarHora } from '../../../utils/formatters';
+import { ajudaRepertorio } from '../../ajuda/musicas';
 import { Badge } from '../../components/comum/Badge';
 import { Botao } from '../../components/comum/Botao';
 import { BuscaMembro, type MembroSelecionado } from '../../components/comum/BuscaMembro';
@@ -90,7 +91,7 @@ function Editor({ culto: c, repertorio }: { culto: CultoResponse; repertorio: Re
 
   return (
     <div className="page">
-      <PageHeader voltar={{ para: `/cultos/${c.id}`, rotulo: 'Voltar para o culto' }} titulo="Repertório"
+      <PageHeader ajuda={ajudaRepertorio()} voltar={{ para: `/cultos/${c.id}`, rotulo: 'Voltar para o culto' }} titulo="Repertório"
           descricao={<>{c.titulo || c.tipoCulto} · {formatarDataExtenso(c.inicio)}, {formatarHora(c.inicio)}</>} />
       {cancelado ? <div className="card"><EmptyState icone={Music} titulo="Culto cancelado" descricao="Reabra o culto para montar o repertório." /></div> : (
         <>

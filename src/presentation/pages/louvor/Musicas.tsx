@@ -10,6 +10,7 @@ import type { FiltroMusicas } from '../../../domain/models/louvor';
 import { opcoes, ROTULO_ORDENACAO_MUSICAS } from '../../../domain/models/rotulos';
 import { musicaService } from '../../../infrastructure/api/musicaService';
 import { formatarData } from '../../../utils/formatters';
+import { ajudaMusicas } from '../../ajuda/musicas';
 import { Badge } from '../../components/comum/Badge';
 import { Botao } from '../../components/comum/Botao';
 import { Campo } from '../../components/comum/Campo';
@@ -54,7 +55,7 @@ export function Musicas() {
 
   return (
     <div className="page">
-      <PageHeader titulo="Músicas" descricao="O que a igreja canta, em que tom e quando foi a última vez."
+      <PageHeader titulo="Músicas" descricao="O que a igreja canta, em que tom e quando foi a última vez." ajuda={ajudaMusicas(podeLouvor)}
         acoes={<><Link to="/louvor/mais-tocadas" className="btn btn-secondary"><ChartNoAxesColumn size={16} /> Mais tocadas</Link>{nova}</>} />
       <div className="card">
         <div className="card-body toolbar">

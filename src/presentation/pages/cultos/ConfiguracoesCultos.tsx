@@ -1,5 +1,6 @@
 import { CalendarRange, MapPin, Palette } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
+import { ajudaConfiguracoesCultos } from '../../ajuda/cultos';
 import { PageHeader } from '../../components/comum/PageHeader';
 import { Tabs, type Aba } from '../../components/comum/Tabs';
 import { AbaLocais } from '../../components/cultos/AbaLocais';
@@ -19,7 +20,7 @@ export function ConfiguracoesCultos() {
   const ativa: IdAba = ABAS.some(a => a.id === pedida) ? pedida! : 'programacoes';
   return (
     <div className="page">
-      <PageHeader titulo="Configurações de cultos" descricao="O que se repete toda semana, os tipos de culto e onde eles acontecem." voltar={{ para: '/cultos', rotulo: 'Agenda' }} />
+      <PageHeader ajuda={ajudaConfiguracoesCultos()} titulo="Configurações de cultos" descricao="O que se repete toda semana, os tipos de culto e onde eles acontecem." voltar={{ para: '/cultos', rotulo: 'Agenda' }} />
       <Tabs abas={ABAS} ativa={ativa} onMudar={a => setParams(a === 'programacoes' ? {} : { aba: a }, { replace: true })} rotulo="Configurações" idBase="config-cultos" />
       <div role="tabpanel" id={`config-cultos-painel-${ativa}`} aria-labelledby={`config-cultos-aba-${ativa}`} key={ativa}>
         {ativa === 'programacoes' && <AbaProgramacoes />}

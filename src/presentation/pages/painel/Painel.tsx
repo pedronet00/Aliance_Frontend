@@ -9,6 +9,8 @@ import { dashboardService } from '../../../infrastructure/api/dashboardService';
 import {
   formatarDataExtenso, formatarDiaCurto, formatarHora, formatarMoeda, formatarNumero, formatarPercentual, hojeIso,
 } from '../../../utils/formatters';
+import { ajudaPainel } from '../../ajuda/geral';
+import { BotaoAjuda } from '../../components/comum/BotaoAjuda';
 import { Avatar } from '../../components/comum/Avatar';
 import { Badge } from '../../components/comum/Badge';
 import { Esqueleto } from '../../components/comum/Carregando';
@@ -28,7 +30,7 @@ export function Painel() {
     <div className="page painel">
       <header className="page-header">
         <div className="titulo">
-          <h1>Olá, {primeiroNome}</h1>
+          <div className="titulo-com-ajuda"><h1>Olá, {primeiroNome}</h1><BotaoAjuda ajuda={ajudaPainel(pode('Gestao'), pode('Financeiro'))} /></div>
           <p className="descricao painel-data">{formatarDataExtenso(hojeIso())}</p>
         </div>
         {!congregacaoFixa && (
@@ -103,13 +105,13 @@ function Conteudo({ dados, podeGestao, podeMinisterios, atualizando }: { dados: 
 
         <section className="card painel-card" aria-labelledby="painel-aniversariantes">
           <div className="card-header">
-            <h2 id="painel-aniversariantes"><Cake size={17} aria-hidden="true" /> Aniversariantes da semana</h2>
+            <h2 id="painel-aniversariantes"><Cake size={17} aria-hidden="true" /> Aniversariantes da semana{dados.aniversariantesDaSemana.length > 0 && ` (${dados.aniversariantesDaSemana.length})`}</h2>
             <Link to="/aniversariantes" className="small">Ver o mês</Link>
           </div>
           {dados.aniversariantesDaSemana.length === 0 ? (
             <EmptyState compacto icone={Cake} titulo="Nenhum aniversariante nesta semana" descricao="Quem tiver data de nascimento no cadastro aparece aqui." />
           ) : (
-            <ul className="lista-pessoas">
+            <ul className="lista-pessoas lista-pessoas-rolagem">
               {dados.aniversariantesDaSemana.map(a => (
                 <li key={a.id}>
                   <Avatar nome={a.nome} tamanho={34} />

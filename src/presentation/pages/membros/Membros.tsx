@@ -10,6 +10,7 @@ import type { FiltroMembros } from '../../../domain/models/membro';
 import { opcoes, ROTULO_SEXO, ROTULO_SITUACAO, ROTULO_STATUS_MEMBRO } from '../../../domain/models/rotulos';
 import { cargoService, membroService } from '../../../infrastructure/api/membroService';
 import { formatarTelefone } from '../../../utils/formatters';
+import { ajudaMembros } from '../../ajuda/membros';
 import { Esqueleto } from '../../components/comum/Carregando';
 import { EmptyState } from '../../components/comum/EmptyState';
 import { ErroCarregamento } from '../../components/comum/ErroCarregamento';
@@ -60,6 +61,7 @@ export function Membros() {
   return (
     <div className="page">
       <PageHeader
+        ajuda={ajudaMembros(pode('Gestao'))}
         titulo="Membros"
         descricao="Membros, congregados e visitantes cadastrados."
         acoes={<>

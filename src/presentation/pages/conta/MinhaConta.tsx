@@ -5,6 +5,7 @@ import { useAuth } from '../../../application/contexts/AuthContext';
 import { useErrosCampo } from '../../../application/hooks/useErrosCampo';
 import { ROTULO_PERFIL } from '../../../domain/models/rotulos';
 import { authService } from '../../../infrastructure/api/authService';
+import { ajudaMinhaConta } from '../../ajuda/geral';
 import { Botao } from '../../components/comum/Botao';
 import { Campo } from '../../components/comum/Campo';
 import { PageHeader } from '../../components/comum/PageHeader';
@@ -42,7 +43,7 @@ export function MinhaConta() {
 
   return (
     <div className="page page-narrow">
-      <PageHeader titulo="Minha conta" descricao="Seus dados de acesso ao Aliance." />
+      <PageHeader ajuda={ajudaMinhaConta()} titulo="Minha conta" descricao="Seus dados de acesso ao Aliance." />
 
       <div className="card card-body">
         <dl className="lista-dados">

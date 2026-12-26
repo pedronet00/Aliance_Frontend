@@ -8,6 +8,7 @@ import type { CategoriaEmail } from '../../../domain/models/enums';
 import { opcoes, ROTULO_CATEGORIA_EMAIL } from '../../../domain/models/rotulos';
 import { comunicacaoService } from '../../../infrastructure/api/comunicacaoService';
 import { formatarDataHoraUtc } from '../../../utils/formatters';
+import { ajudaEmails } from '../../ajuda/administracao';
 import { Badge } from '../../components/comum/Badge';
 import { Botao } from '../../components/comum/Botao';
 import { Campo } from '../../components/comum/Campo';
@@ -38,7 +39,7 @@ export function EmailsEnviados() {
 
   return (
     <div className="page">
-      <PageHeader titulo="E-mails enviados" descricao="Tudo o que o sistema mandou pela igreja: convites, escalas, recibos, aniversários e comunicados." />
+      <PageHeader ajuda={ajudaEmails()} titulo="E-mails enviados" descricao="Tudo o que o sistema mandou pela igreja: convites, escalas, recibos, aniversários e comunicados." />
       <div className="card">
         <div className="card-body toolbar">
           <Campo rotulo="Buscar" className="busca">{p => <div className="input-group"><Search size={16} aria-hidden="true" /><input {...p} type="search" className="input" placeholder="Destinatário ou assunto" value={texto} onChange={e => setTexto(e.target.value)} /></div>}</Campo>

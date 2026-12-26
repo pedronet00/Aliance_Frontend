@@ -9,6 +9,7 @@ import { igrejaService } from '../../../infrastructure/api/igrejaService';
 import { enderecoParaApi, enderecoParaForm, validarEndereco } from '../../../utils/endereco';
 import { linkSeguro } from '../../../utils/louvor';
 import { mascaraCnpj, mascaraTelefone } from '../../../utils/masks';
+import { ajudaDadosIgreja } from '../../ajuda/administracao';
 import { Botao } from '../../components/comum/Botao';
 import { Campo } from '../../components/comum/Campo';
 import { CamposEndereco } from '../../components/comum/CamposEndereco';
@@ -27,7 +28,7 @@ export function DadosIgreja() {
   const { data, erro, recarregar } = useFetch(carregar);
   return (
     <div className="page page-narrow">
-      <PageHeader titulo="Dados da igreja" descricao="Aparecem no topo do sistema, nos recibos e nos e-mails enviados." />
+      <PageHeader ajuda={ajudaDadosIgreja()} titulo="Dados da igreja" descricao="Aparecem no topo do sistema, nos recibos e nos e-mails enviados." />
       {erro ? <div className="card"><ErroCarregamento erro={erro} onTentar={recarregar} /></div> : !data ? <div className="card"><Esqueleto linhas={8} /></div> : <Formulario igreja={data} />}
     </div>
   );

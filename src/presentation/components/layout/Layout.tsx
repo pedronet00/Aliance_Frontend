@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import { RodapeAgnus } from '../comum/RodapeAgnus';
 import { AvisoModoIgreja } from './AvisoModoIgreja';
 import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
@@ -33,6 +34,7 @@ export function Layout() {
         <main id="conteudo" className="layout-conteudo" tabIndex={-1}>
           <Outlet />
         </main>
+        <RodapeAgnus />
       </div>
     </div>
   );
